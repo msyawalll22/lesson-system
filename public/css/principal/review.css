@@ -1,0 +1,589 @@
+/* ── BASE RESET ── */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+.rv-wrap {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  background-color: #fdfdfb;
+}
+
+/* ── HEADER ── */
+.rv-header {
+  background: #1a1a2e;
+  padding: 24px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid #c9a84c;
+}
+
+.rv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a8aab;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.rv-back:hover { color: #f0ead6; }
+
+.rv-header-center h1 {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f0ead6;
+  text-align: center;
+}
+.rv-header-center p {
+  font-size: 12px;
+  color: #8a8aab;
+  text-align: center;
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── BODY LAYOUT ── */
+.rv-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 36px 48px;
+}
+
+/* ── SECTION HEADING ── */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+.section-bar {
+  width: 4px;
+  height: 20px;
+  background: #c9a84c;
+  flex-shrink: 0;
+}
+.section-num-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1a1a2e;
+  color: #c9a84c;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: inherit;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* ── INFO GRID ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #e0e0d8;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 0.5px solid #e0e0d8;
+}
+.info-grid.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.info-grid.grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.info-cell { background: #fff; padding: 14px 18px; }
+.info-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 4px;
+}
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* ── OBJECTIVES ── */
+.obj-list { display: flex; flex-direction: column; gap: 8px; }
+.obj-item {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.bloom-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bloom-remember   { background: #eeedfe; color: #534ab7; }
+.bloom-understand { background: #e6f1fb; color: #185fa5; }
+.bloom-apply      { background: #e1f5ee; color: #0f6e56; }
+.bloom-analyse    { background: #faeeda; color: #854f0b; }
+.bloom-evaluate   { background: #faece7; color: #993c1d; }
+.bloom-create     { background: #fbeaf0; color: #993556; }
+.obj-text { font-size: 13px; color: #1a1a2e; line-height: 1.6; padding-top: 1px; }
+
+/* ── PILL TAGS ── */
+.tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  display: inline-block;
+  background: #f1efe8;
+  border: 0.5px solid #d3d1c7;
+  color: #444;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ── ACTIVITY TABLE ── */
+.rv-card {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.act-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.act-table thead tr { background: #1a1a2e; }
+.act-table thead th {
+  padding: 11px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8aab;
+  text-align: left;
+}
+.act-table tbody tr { border-bottom: 0.5px solid #e8e8e0; }
+.act-table tbody tr:last-child { border-bottom: none; }
+.act-table td { padding: 12px 14px; color: #1a1a2e; vertical-align: top; }
+.phase-tag {
+  display: inline-block;
+  background: #eeedfe;
+  color: #534ab7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.assessed-yes {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #e1f5ee;
+  border: 1.5px solid #1d9e75;
+  position: relative;
+}
+.assessed-yes::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #0f6e56;
+  font-weight: 700;
+}
+.assessed-no {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #f5f4f0;
+  border: 1.5px solid #d0d0c8;
+}
+
+/* ── TEXT AREA READ-ONLY ── */
+.read-area {
+  background: #fafaf8;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #1a1a2e;
+  line-height: 1.7;
+  min-height: 60px;
+  white-space: pre-wrap;
+}
+.read-area.muted { color: #aaa; font-style: italic; }
+
+/* ── RADIO/PILL SELECTORS ── */
+.radio-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.radio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 0.5px solid #e0e0d8;
+  background: #f5f4f0;
+  color: #888;
+}
+.radio-pill.selected {
+  background: #1a1a2e;
+  color: #f0ead6;
+  border-color: #1a1a2e;
+}
+
+/* ── DIVIDER ── */
+.rv-divider {
+  border: none;
+  border-top: 1.5px dashed #d0d0c8;
+  margin: 36px 0;
+}
+
+/* ── FEEDBACK CARD ── */
+.feedback-card {
+  background: #fff;
+  border: 0.5px solid #e0e0d8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.feedback-card-header {
+  background: #1a1a2e;
+  padding: 18px 24px;
+  border-bottom: 2px solid #c9a84c;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.feedback-card-header h3 {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f0ead6;
+}
+.feedback-card-header p {
+  font-size: 12px;
+  color: #8a8aab;
+  margin-top: 3px;
+}
+.feedback-card-header > div:first-child { flex: 1 1 auto; min-width: 0; }
+.feedback-meta {
+  flex: 0 0 220px;
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+}
+.feedback-card-body { padding: 24px; }
+
+.feedback-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 0.5px solid #d0d0c8;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #fafaf8;
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+.feedback-textarea:focus { outline: none; border-color: #1a1a2e; }
+.feedback-textarea:read-only {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+  border-color: #e5e7eb;
+}
+
+/* ── BUTTONS ── */
+.btn-row { display: flex; gap: 12px; margin-top: 20px; align-items: center; }
+
+.btn-approve, .btn-revise {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-approve { background: #3a8c6e; color: #fff; }
+.btn-approve:hover:not(:disabled) { background: #2d7059; transform: translateY(-1px); }
+
+.btn-revise { background: #c9a84c; color: #412402; }
+.btn-revise:hover:not(:disabled) { background: #b8943e; transform: translateY(-1px); }
+
+.btn-outline {
+  background: white;
+  border: 1px solid #1a1a2e;
+  color: #1a1a2e;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  text-transform: uppercase;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-outline:hover { background: #f5f4f0; }
+
+.btn-approve:disabled, .btn-revise:disabled {
+  background: #e5e7eb !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+/* Export buttons (print/pdf) */
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #1a1a2e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-print:hover { background: #f5f5f5; transform: translateY(-1px); }
+
+.btn-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #111827;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-pdf:hover { background: #0f1724; transform: translateY(-1px); }
+
+/* PDF export mode: hide interactive UI and break out of admin layout */
+.pdf-exporting .btn-row { display: none !important; }
+.pdf-exporting nav,
+.pdf-exporting .sidebar,
+.pdf-exporting .app-sidebar,
+.pdf-exporting .rv-back,
+.pdf-exporting .topbar,
+.pdf-exporting .sb-logo,
+.pdf-exporting .sb-section,
+.pdf-exporting .sb-footer,
+.pdf-exporting .notif-dot {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.pdf-exporting body {
+  display: block !important;
+  min-width: auto !important;
+  background: #fff !important;
+}
+
+.pdf-exporting .main-wrap {
+  margin-left: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+  position: static !important;
+}
+
+.pdf-exporting .page-card {
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+.pdf-exporting .rv-body {
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  padding: 36px !important;
+  background: #fff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.pdf-exporting img { max-width: 100% !important; height: auto !important; }
+.pdf-exporting .info-grid { grid-template-columns: 1fr 1fr !important; }
+.pdf-exporting .act-table { width: 100% !important; table-layout: auto !important; }
+.page-break { page-break-after: always; break-after: always; }
+.avoid-break { page-break-inside: avoid; break-inside: avoid; }
+
+/* Ensure Principal's Feedback starts on its own page for PDF/print */
+.pdf-exporting .feedback-heading,
+.pdf-exporting .feedback-card {
+  /* keep the feedback block intact but don't force an extra blank page */
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  margin-top: 18px !important;
+  padding-top: 6px !important;
+}
+
+/* Keep the heading + card together as a single printable block */
+.pdf-exporting .feedback-block {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  margin-top: 12px !important;
+}
+
+/* ── LAYOUT UTILITIES ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ── STATUS PILLS ── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-pill.pending, .status-pill.submitted { background: #faeeda; color: #854f0b; border: 1px solid #fac77555; }
+.status-pill.approved  { background: #e1f5ee; color: #0f6e56; border: 1px solid #9fe1cb55; }
+.status-pill.needs_revision { background: #faece7; color: #993c1d; border: 1px solid #f0997b55; }
+
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot-pending, .dot-submitted { background: #c9a84c; }
+.dot-approved  { background: #1d9e75; }
+.dot-needs_revision { background: #d85a30; }
+
+/* ── PRINT MEDIA QUERY ── */
+@media print {
+  /* 1. Hide Sidebar, Navigation, Back Buttons, and Action Buttons */
+  /* Target common sidebar classes from your layout */
+  nav, .sidebar, .app-sidebar, .rv-back, .btn-row, .btn-approve, .btn-revise, .btn-print, .btn-pdf, footer {
+    display: none !important;
+  }
+
+  /* Break out of admin layout so review content prints like a document */
+  /* Remove admin left margin, stop flex layout and expand the content card */
+  body {
+    display: block !important;
+    min-width: auto !important;
+    background: #fff !important;
+  }
+
+  .main-wrap {
+    margin-left: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    position: static !important;
+  }
+
+  .topbar { display: none !important; }
+  .content-area { padding: 0 !important; }
+
+  /* Make the page-card behave like a normal printable document container */
+  .page-card {
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    background: transparent !important;
+  }
+
+  /* Keep the review body centered and at a readable width */
+  .rv-body {
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 40px !important;
+  }
+
+  /* 2. Reset Layout to Full Width & White Background */
+  body, .rv-wrap, main, .content-wrapper, .rv-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: white !important;
+  }
+
+  /* 3. Add consistent padding for PDF margins */
+  .rv-body { padding: 40px !important; }
+
+  /* 4. Force browser to print colors/backgrounds exactly as shown */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* 5. Prevent important blocks from breaking mid-way across pages */
+  .section-heading { page-break-after: avoid; }
+  /* allow large grids and two-col blocks to break so they don't create big blank gaps */
+  .rv-card, .obj-item, .feedback-card { 
+    page-break-inside: avoid; 
+  }
+
+  /* 6. Ensure the Feedback area prints cleanly */
+  .feedback-textarea {
+    border: 1px solid #e0e0d8 !important;
+    background: #fff !important;
+  }
+
+  /* Keep feedback intact but don't force a blank page unless necessary */
+  .feedback-block,
+  .feedback-heading,
+  .feedback-card {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-top: 8px !important;
+  }
+}

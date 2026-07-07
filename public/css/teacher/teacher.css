@@ -1,0 +1,560 @@
+ :root {
+    --navy: #0d2b4e;
+    --gold: #c89b3c;
+    --gold-light: #f0d98a;
+    --cream: #fdf8f0;
+    --mid: #e8e0d0;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #c5b99a;
+    --green: #2d6a4f;
+    --green-light: #d8f3dc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #d0ccc4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  .print-btn-bar {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .btn-print {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .btn-print:hover { background: #1a3f6f; transform: translateY(-1px); }
+
+  .btn-clear {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+
+  .btn-clear:hover { background: var(--navy); color: #fff; }
+
+  /* FORM CARD */
+  .form-card {
+    width: 100%;
+    max-width: 860px;
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+  }
+
+  /* HEADER */
+  .form-header {
+    background: var(--navy);
+    padding: 28px 36px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+
+  .form-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .school-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .school-logo-box {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(200,155,60,0.12);
+  }
+
+  .school-logo-box svg {
+    width: 36px;
+    height: 36px;
+    fill: var(--gold);
+  }
+
+  .school-name-area h1 {
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--gold-light);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .school-name-area h2 {
+    font-family: inherit;
+    font-size: 26px;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+
+  .form-title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .form-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 2px;
+  }
+
+  .form-title-row h3 {
+    font-family: inherit;
+    font-size: 20px;
+    color: rgba(255,255,255,0.88);
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  /* BODY */
+  .form-body {
+    padding: 32px 36px 36px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    margin-top: 28px;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  .section-num {
+    width: 26px;
+    height: 26px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* GRID FIELDS */
+  .field-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    background: #fff;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(13,43,78,0.08);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+  }
+
+  /* CHECKBOX SECTIONS */
+  .checkbox-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  .checkbox-grid-2 { grid-template-columns: 1fr 1fr; }
+  .checkbox-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .checkbox-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover {
+    border-color: var(--navy);
+    background: #f4f0e8;
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  .check-item span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .check-item input[type="checkbox"]:checked + span {
+    color: var(--navy);
+  }
+
+  /* OBJECTIVE ROWS */
+  .obj-rows { display: flex; flex-direction: column; gap: 8px; }
+
+  .obj-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 12px;
+  }
+
+  .obj-num {
+    width: 24px;
+    height: 24px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .obj-row input { border: none; padding: 4px 6px; flex: 1; font-size: 14px; }
+  .obj-row input:focus { box-shadow: none; }
+
+  .obj-row .bloom-select {
+    width: 150px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ACTIVITY TABLE */
+  .activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  .activity-table th {
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .activity-table td {
+    padding: 4px;
+    border-bottom: 1px solid var(--mid);
+    vertical-align: middle;
+  }
+
+  .activity-table tr:last-child td { border-bottom: none; }
+
+  .activity-table tr:nth-child(even) td { background: #faf7f2; }
+
+  .activity-table td input,
+  .activity-table td select,
+  .activity-table td textarea {
+    border: none;
+    border-radius: 0;
+    padding: 7px 10px;
+    font-size: 13px;
+    background: transparent;
+    min-height: 36px;
+  }
+
+  .activity-table td input:focus,
+  .activity-table td select:focus,
+  .activity-table td textarea:focus {
+    background: #eef2ff;
+    box-shadow: inset 0 0 0 2px var(--navy);
+    border-radius: 3px;
+  }
+
+  .activity-table .time-col { width: 90px; }
+  .activity-table .phase-col { width: 130px; }
+  .activity-table .resource-col { width: 130px; }
+  .activity-table .assess-col { width: 50px; text-align: center; }
+
+  /* VERIFICATION PANEL */
+  .verify-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 14px;
+  }
+
+  .verify-box {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .verify-box-header {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+  }
+
+  .verify-box-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  .sig-line {
+    height: 56px;
+    border-bottom: 1.5px solid var(--border);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 6px;
+  }
+
+  .sig-line span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* STATUS BADGES */
+  .status-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .status-badge input[type="radio"] { accent-color: var(--navy); cursor: pointer; width: 16px; height: 16px; }
+  .status-badge span { font-size: 13px; font-weight: 600; color: var(--text); }
+  .status-badge:has(input:checked) { border-color: var(--navy); background: #eef2ff; }
+
+  /* COMMENTS */
+  .comment-box {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 14px;
+  }
+
+  .comment-box-header {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+  }
+
+  .comment-box textarea {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    min-height: 70px;
+    padding: 12px 14px;
+    font-size: 14px;
+    resize: vertical;
+  }
+
+  /* FOOTER */
+  .form-footer {
+    background: var(--navy);
+    padding: 14px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-footer span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .form-footer .gold-text { color: var(--gold); font-weight: 700; }
+
+  /* HORIZONTAL DIVIDER */
+  .h-divider {
+    height: 1px;
+    background: var(--mid);
+    margin: 24px 0;
+  }
+
+  /* NOTE BOX */
+  .note-box {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 0 4px 4px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .print-btn-bar { display: none; }
+    .form-card { box-shadow: none; border: none; max-width: 100%; }
+    .btn { display: none; }
+    input, select, textarea { border-color: #ccc !important; }
+  }
+
+  @media (max-width: 680px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .checkbox-grid-2, .checkbox-grid-3, .checkbox-grid-4 { grid-template-columns: 1fr 1fr; }
+    .verify-panel { grid-template-columns: 1fr; }
+    .form-body { padding: 20px 18px; }
+    .form-header { padding: 20px 18px 16px; }
+    .form-footer { padding: 12px 18px; flex-direction: column; gap: 6px; text-align: center; }
+    .school-name-area h2 { font-size: 20px; }
+    .activity-table { font-size: 12px; }
+  }

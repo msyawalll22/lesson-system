@@ -1,0 +1,396 @@
+      * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            background: #0a1622;
+        }
+
+        /* --- MINIMALIST BUILDING BACKGROUND --- */
+        .building-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Dark gradient sky */
+        .sky-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #0a1622 0%,
+                #0f1a2c 30%,
+                #142035 60%,
+                #182840 100%);
+            z-index: 1;
+        }
+
+        /* Buildings container */
+        .buildings {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 3px;
+            z-index: 2;
+            padding: 0 2%;
+        }
+
+        /* Individual building blocks */
+        .building {
+            background: linear-gradient(180deg, 
+                rgba(45, 65, 90, 0.5) 0%,
+                rgba(30, 48, 68, 0.7) 100%);
+            backdrop-filter: blur(2px);
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Window grid effect - minimalist */
+        .building::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 22px,
+                rgba(255, 215, 140, 0.08) 22px,
+                rgba(255, 215, 140, 0.08) 24px
+            );
+            pointer-events: none;
+        }
+
+        .building::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                to right,
+                transparent 0px,
+                transparent 18px,
+                rgba(255, 215, 140, 0.06) 18px,
+                rgba(255, 215, 140, 0.06) 20px
+            );
+            pointer-events: none;
+        }
+
+        /* Individual building heights for organic skyline */
+        .b1 { height: 160px; width: 55px; }
+        .b2 { height: 220px; width: 70px; }
+        .b3 { height: 300px; width: 80px; }
+        .b4 { height: 190px; width: 60px; }
+        .b5 { height: 270px; width: 65px; }
+        .b6 { height: 140px; width: 50px; }
+        .b7 { height: 340px; width: 75px; }
+        .b8 { height: 210px; width: 55px; }
+        .b9 { height: 280px; width: 85px; }
+        .b10 { height: 170px; width: 58px; }
+        .b11 { height: 250px; width: 68px; }
+        .b12 { height: 310px; width: 72px; }
+        .b13 { height: 195px; width: 52px; }
+        .b14 { height: 330px; width: 78px; }
+        .b15 { height: 225px; width: 62px; }
+        .b16 { height: 155px; width: 48px; }
+        .b17 { height: 290px; width: 70px; }
+        .b18 { height: 200px; width: 56px; }
+        .b19 { height: 260px; width: 64px; }
+        .b20 { height: 180px; width: 54px; }
+
+        /* Subtle warm glow from some windows */
+        .glow-spot {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 200, 100, 0.05) 0%, 
+                transparent 70%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Moon / subtle element */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 8%;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 245, 210, 0.06);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(255, 235, 170, 0.03);
+            pointer-events: none;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 245, 210, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Main card - elevated, frosted, stands out from background */
+        .login-container {
+            position: relative;
+            z-index: 20;
+            max-width: 440px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Brand section */
+        .brand {
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            width: 72px;
+            height: 72px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.2rem;
+            border: 1px solid #eef2f6;
+            position: relative;
+        }
+
+        .logo-icon {
+            font-size: 34px;
+            color: #1f2e3a;
+            z-index: 1;
+        }
+        .logo-bg {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(1.15);
+            font-size: 48px;
+            color: rgba(31, 46, 58, 0.05);
+            filter: blur(0.5px);
+            z-index: 0;
+        }
+
+        .brand h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #11181c;
+            margin-bottom: 0.4rem;
+        }
+
+        .brand p {
+            font-size: 0.9rem;
+            color: #5b6b79;
+            font-weight: 400;
+        }
+
+        /* Form groups */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c3e44;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.2px;
+        }
+
+        .input-field {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aaebf;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.8rem;
+            font-size: 0.95rem;
+            font-family: 'Inter', monospace;
+            background: #ffffff;
+            border: 1.5px solid #e6edf2;
+            border-radius: 1.2rem;
+            outline: none;
+            transition: all 0.2s ease;
+            color: #1a2c38;
+            font-weight: 450;
+        }
+
+        .input-field input:focus {
+            border-color: #cbdde6;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.02), 0 0 0 1px #cbdde6 inset;
+        }
+
+        .input-field input::placeholder {
+            color: #b9cdde;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        /* Options row */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0 1.8rem;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remember input {
+            width: 17px;
+            height: 17px;
+            accent-color: #2c3e44;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .remember label {
+            font-size: 0.85rem;
+            color: #4b656f;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Login button */
+        .login-btn {
+            width: 100%;
+            background: #1f2e35;
+            color: white;
+            border: none;
+            padding: 0.95rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.25s ease;
+            letter-spacing: -0.2px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .login-btn:hover {
+            background: #101e24;
+            transform: scale(0.98);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Error/success message minimal */
+        .message {
+            background: #fef7e0;
+            border-left: 4px solid #f5c542;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: #5f4a1c;
+        }
+
+        .error-message {
+            background: #fff4f2;
+            border-left-color: #e07c4c;
+            color: #a53f2b;
+        }
+
+        /* responsiveness */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 1.8rem 1.5rem;
+            }
+            .brand h1 {
+                font-size: 1.6rem;
+            }
+            .buildings {
+                gap: 1px;
+            }
+            .building {
+                width: 40px;
+            }
+        }
+
+        /* simple animation */
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container {
+            animation: fadeUp 0.5s ease-out;
+        }
+
+        /* building subtle float animation */
+        @keyframes buildingPulse {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        .building {
+            animation: buildingPulse 3s ease-in-out infinite alternate;
+        }
+        .building:nth-child(odd) { animation-delay: 0.5s; }
